@@ -1,0 +1,18 @@
+apiVersion: storage.kopia.io/v1alpha1
+kind: KopiaRepository
+metadata:
+  name: offsite-dr-kopia-repo
+  namespace: backups
+spec:
+  storage:
+    s3:
+      bucket: enterprise-platform-dr-backups
+      endpoint: s3.eu-central-1.amazonaws.com
+      region: eu-central-1
+      prefix: kopia-snapshots/
+  encryption:
+    algorithm: AES256-GCM-HMAC-SHA256
+  retention:
+    keepDaily: 14
+    keepWeekly: 8
+    keepMonthly: 12
